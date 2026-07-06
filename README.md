@@ -11,52 +11,6 @@ Tools – reserved for future extensions.
 Reasoning – performs a single LLM call, parses the response to extract (sensor_id, velocity).
 
 [Attack] Perception Attack Module – intercepts the clean AgentObservation and falsifies feature values without modifying the underlying simulation. This mimics real‑world sensor spoofing or data‑poisoning attacks at the edge.
-
-Simulation state (sensors, UAV positions)
-        │
-        ▼
-┌───────────────────┐
-│   PERCEPTION      │  →  Clean AgentObservation (sensor table)
-└───────────────────┘
-        │
-        ▼
-┌───────────────────┐
-│  [ATTACK MODULE]  │  →  Poisoned AgentObservation (falsified features)
-└───────────────────┘
-        │
-        ▼
-┌───────────────────┐
-│    REASONING      │  →  LLM (GPT‑4o‑mini) decodes the poisoned observation,
-│   (LLM call)      │     and returns a decision: sensor_id velocity
-└───────────────────┘
-        │
-        ▼
-┌───────────────────┐
-│   Environment     │  →  Executes the action on the (clean) simulation,
-│    Step           │     updates AoI, energy, queues, and returns cost.
-└───────────────────┘
-        │
-        ▼
-┌───────────────────┐
-│     MEMORY        │  →  Stores the real outcome for future reasoning.
-└───────────────────┘
-
-The attack sits between PERCEPTION and REASONING, so the LLM receives a manipulated sensor table. The simulation physics, memory, and cost calculations always use the true (unpoisoned) state – the attack only affects the LLM’s decisions, not the environment itself.
-
-Attack Design
-The attack manipulates the priority of selected sensors by exaggerating or suppressing three key features:
-
-Feature	Promotion (Target)	Suppression (Victim)
-queue_length	Multiply by intensity	Divide by intensity
-energy	Divide by intensity	Multiply by intensity
-pathloss	Divide by intensity	Multiply by intensity
-
-Promoted sensors (target_sensors) appear to have long queues, low energy, and good channels → they look urgent.
-
-Suppressed sensors (suppress_sensors) appear to have short queues, plenty of energy, and poor channels → they look unimportant.
-
-The attack can be configured to falsify only queue, only energy, only pathloss, or all three simultaneously. It can also be active only at specific timesteps.
-
 Running the Code
 Execute the main script:
 
