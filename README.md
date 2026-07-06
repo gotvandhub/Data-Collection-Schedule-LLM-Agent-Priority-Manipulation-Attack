@@ -11,7 +11,9 @@ Tools – reserved for future extensions.
 Reasoning – performs a single LLM call, parses the response to extract (sensor_id, velocity).
 
 [Attack] Perception Attack Module – intercepts the clean AgentObservation and falsifies feature values without modifying the underlying simulation. This mimics real‑world sensor spoofing or data‑poisoning attacks at the edge.
+
 Running the Code
+
 Execute the main script:
 
 bash
@@ -25,6 +27,7 @@ Run an attacked episode with the configuration defined in attack_config.
 Compare the results, print an attack impact report, and generate a comparison plot attack_comparison.png.
 
 Outputs
+
 Saved Files
 The script saves the following NumPy arrays (.npy files):
 
