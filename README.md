@@ -38,6 +38,7 @@ Trajectory and latency data for each UAV (files prefixed with uxx, uyx, latencyx
 
 
 Important Notes
+
 LLM API key – you must provide a valid key. The code uses a placeholder; replace it with your own.
 
 Reproducibility – seeds are set for NumPy and Python’s random to ensure consistent results across runs.
@@ -45,8 +46,10 @@ Reproducibility – seeds are set for NumPy and Python’s random to ensure cons
 Performance – the LLM is called once per UAV per timestep, which may be slow for long simulations. Adjust max_timesteps accordingly.
 
 License
+
 This code is provided for research and educational purposes only. Use responsibly and do not deploy in real systems without proper security hardening.
 
 Acknowledgements
+
 Built with OpenAI and standard Python scientific libraries. The attack design is inspired by recent work on adversarial machine learning in cyber‑physical systems.
 
